@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ask a question</title>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml" id="icon">
+  <link rel="stylesheet" href="../../shared/base.css" id="base-css">
+  <link rel="stylesheet" href="../../ask/ask.css" id="ask-css">
+</head>
+<body>
+  <main class="page">
+    <header id="head">
+      <p class="kicker" id="kind"></p>
+      <h1 id="name">Ask a question</h1>
+      <p class="quiet" id="greeting"></p>
+    </header>
+    <p id="closed" class="card" hidden>This question page isn't open right now.</p>
+    <form id="ask-form" class="ask" hidden>
+      <label for="q" class="sr">Your question</label>
+      <textarea id="q" name="question" rows="2" maxlength="500" placeholder="Can I put a fence up in my back yard?" required></textarea>
+      <button class="btn primary">Ask</button>
+    </form>
+    <div id="examples" class="examples"></div>
+    <div id="out" class="card out" hidden></div>
+    <form id="staff-form" class="card staff" hidden>
+      <h2>Ask staff instead</h2>
+      <p class="quiet" id="staff-note"></p>
+      <label>Your question <textarea name="question" rows="2" maxlength="500" required></textarea></label>
+      <label>Your name <input name="name" maxlength="80" autocomplete="name"></label>
+      <label>Your email <span class="hint">So staff can answer you.</span><input name="email" type="email" maxlength="200" autocomplete="email" required></label>
+      <p id="staff-error" class="error" hidden></p>
+      <div><button class="btn primary">Send to staff</button></div>
+    </form>
+    <p id="staff-sent" class="card sent" hidden>Thanks. Your question is with staff, and they'll reply by email.</p>
+    <footer class="foot">
+      <p id="docs-line" class="mute"></p>
+      <p class="mute">Answers come only from the documents, with the section they quote. Check the quoted words for yourself; this isn't legal advice. Made with <a href="https://github.com/amancollective/docent" target="_blank" rel="noopener">Docent</a>.</p>
+    </footer>
+  </main>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script type="module" src="../../ask/ask.js" id="ask-js"></script>
+</body>
+</html>

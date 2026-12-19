@@ -1,0 +1,25 @@
+# Lets "Deploy to Render" set up Docent in a few clicks.
+# It builds from the Dockerfile, which includes pdftotext for reading PDFs.
+# Documents live on a disk, which needs one of Render's paid plans: on the free
+# plan every upload would be lost on restart.
+services:
+  - type: web
+    name: docent
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    disk:
+      name: docent-data
+      mountPath: /data
+      sizeGB: 5
+    envVars:
+      - key: DOCENT_PASSWORD
+        generateValue: true
+      - key: DOCENT_SECRET
+        generateValue: true
+      - key: DOCENT_TRUST_PROXY
+        value: "1"
+      - key: DOCENT_AI_PROVIDER
+        value: anthropic
+      - key: DOCENT_AI_KEY
+        sync: false

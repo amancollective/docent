@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Docent</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <section id="login" class="login" hidden>
+    <img src="../logo.svg" alt="Docent" class="logo-big" width="190" height="41">
+    <form id="login-form" class="card">
+      <h1>Sign in</h1>
+      <p id="login-lead" class="quiet">Enter the staff password.</p>
+      <label>Password <input id="login-password" type="password" autocomplete="current-password" required></label>
+      <p id="login-error" class="error" hidden></p>
+      <button class="btn primary">Sign in</button>
+    </form>
+  </section>
+
+  <div id="dash" hidden>
+    <header class="top">
+      <img src="../logo.svg" alt="Docent" class="logo" width="130" height="28">
+      <label class="space-pick"><span class="sr">Community or office</span><select id="space-pick"></select></label>
+      <nav id="tabs" aria-label="Dashboard">
+        <a href="#documents" data-tab="documents">Documents</a>
+        <a href="#ask" data-tab="ask">Ask</a>
+        <a href="#questions" data-tab="questions">Questions <span id="waiting" class="pill" hidden></span></a>
+        <a href="#settings" data-tab="settings">Settings</a>
+      </nav>
+      <button id="logout" class="btn small" hidden>Sign out</button>
+    </header>
+    <p id="demo-note" class="banner" hidden>This is a demo with a made-up HOA. Without an AI key it shows the section that best matches each question; with your key, Docent writes the answer and quotes the clause. Nothing here is saved. <a href="https://github.com/amancollective/docent#install-it">Install Docent</a></p>
+    <p id="setup-note" class="banner warn" hidden></p>
+
+    <main>
+      <!-- First community -->
+      <section id="first" class="tab narrow" hidden>
+        <h1>Set up your first community or office</h1>
+        <p class="quiet">Each one has its own documents and its own question page. A management company can add every community it looks after.</p>
+        <form id="first-form" class="card form">
+          <label>Name <input name="name" required maxlength="80" placeholder="Oak Ridge HOA"></label>
+          <label>What it is <select name="kind"><option value="hoa">A homeowners or condo association</option><option value="brokerage">A real estate brokerage</option><option value="other">Something else</option></select></label>
+          <p class="error" id="first-error" hidden></p>
+          <div><button class="btn primary">Add it</button></div>
+        </form>
+      </section>
+
+      <!-- Documents -->
+      <section id="documents" class="tab" hidden>
+        <div class="intro split">
+          <div><h1>Documents</h1><p class="quiet">Upload the governing documents, rules and policies. Mark anything that's only for staff.</p></div>
+          <form id="upload-form" class="upload">
+            <select name="audience" aria-label="Who can ask about these"><option value="public">Residents and staff can ask</option><option value="staff">Only staff can ask</option></select>
+            <label class="btn primary">Upload documents<input type="file" id="upload-file" multiple accept=".pdf,.docx,.txt,.md" hidden></label>
+          </form>
+        </div>
+        <p id="upload-status" class="mute" hidden></p>
+        <div class="card table-card">
+          <table>
+            <thead><tr><th>Document</th><th>Pages</th><th>Sections</th><th>Who can ask</th><th></th></tr></thead>
+            <tbody id="docs"></tbody>
+          </table>
+        </div>
+        <div id="doc-view" class="card doc-view" hidden>
+          <div class="split"><h2 id="doc-title"></h2><button id="doc-close" class="btn small" type="button">Close</button></div>
+          <p class="hint">This is the text Docent searches, split into the sections it quotes. If something looks wrong, check the original file.</p>
+          <div id="doc-sections" class="sections"></div>
+        </div>
+      </section>
+
+      <!-- Ask -->
+      <section id="ask" class="tab" hidden>
+        <div class="intro"><h1>Ask the documents</h1><p class="quiet">Try questions before you share the page. Answers always show the section they came from.</p></div>
+        <form id="ask-form" class="card ask-form">
+          <input name="question" maxlength="500" placeholder="Can I put a fence up in my back yard?" aria-label="Question" required>
+          <select name="audience" aria-label="Ask as"><option value="staff">As staff (all documents)</option><option value="public">As a resident (public documents)</option></select>
+          <button class="btn primary">Ask</button>
+        </form>
+        <div id="ask-out" class="card" hidden></div>
+        <div class="card share">
+          <h2>Share the question page</h2>
+          <p class="quiet" id="share-lead"></p>
+          <div class="row"><code id="share-link" class="mono"></code><button id="copy-link" class="btn small" type="button">Copy link</button></div>
+          <p class="hint">To put it on your own website, paste this where it should appear:</p>
+          <div class="row"><code id="embed-code" class="mono"></code><button id="copy-embed" class="btn small" type="button">Copy code</button></div>
+        </div>
+      </section>
+
+      <!-- Questions -->
+      <section id="questions" class="tab" hidden>
+        <div class="intro split">
+          <div><h1>Questions</h1><p class="quiet" id="questions-lead"></p></div>
+          <select id="q-filter" aria-label="Show"><option value="waiting">Waiting for staff</option><option value="unanswered">Not answered</option><option value="all">All questions</option></select>
+        </div>
+        <div id="q-list" class="q-list"></div>
+      </section>
+
+      <!-- Settings -->
+      <section id="settings" class="tab" hidden>
+        <div class="intro"><h1>Settings</h1></div>
+        <form id="space-form" class="card form">
+          <h2>This community or office</h2>
+          <label>Name <input name="name" required maxlength="80"></label>
+          <label>What it is <select name="kind"><option value="hoa">A homeowners or condo association</option><option value="brokerage">A real estate brokerage</option><option value="other">Something else</option></select></label>
+          <label>Web name <span class="hint">The question page is at /ask/ followed by this.</span><input name="slug" maxlength="40" pattern="[a-z0-9-]+"></label>
+          <label class="check"><input type="checkbox" name="publicOn"> <span>The question page is open to residents and agents</span></label>
+          <label>Greeting on the question page <input name="greeting" maxlength="300" placeholder="Ask about our rules, fees and architectural guidelines."></label>
+          <label>Example questions <span class="hint">One per line, shown as buttons.</span><textarea name="examples" rows="3"></textarea></label>
+          <label>When Docent can't answer <span class="hint">Shown with the "ask staff" form, like office hours or a phone number.</span><input name="unansweredNote" maxlength="300"></label>
+          <label class="check"><input type="checkbox" name="handoff"> <span>Let people send a question to staff when Docent can't answer</span></label>
+          <label>Tell staff in Slack or Teams <span class="hint">Optional. An incoming webhook address; Docent posts each question sent to staff there.</span><input name="notify" type="url" maxlength="500" placeholder="https://hooks.slack.com/services/..."></label>
+          <label>Most questions a day from the public page <span class="hint">Each one is a call to your AI service.</span><input name="dailyLimit" type="number" min="0" max="5000"></label>
+          <p id="space-error" class="error" hidden></p>
+          <div class="row"><button class="btn primary">Save</button><button type="button" id="space-delete" class="btn danger">Delete this community</button></div>
+        </form>
+        <form id="new-space-form" class="card form">
+          <h2>Add another community or office</h2>
+          <div class="row"><input name="name" required maxlength="80" placeholder="Name" aria-label="Name"><select name="kind" aria-label="What it is"><option value="hoa">Association</option><option value="brokerage">Brokerage</option><option value="other">Other</option></select><button class="btn">Add</button></div>
+        </form>
+        <form id="ai-form" class="card form">
+          <h2>AI service</h2>
+          <p class="hint">Docent sends the question and the few sections that match it, never whole documents. You pay the AI service directly.</p>
+          <p id="ai-server" class="mute" hidden>These are set on the server.</p>
+          <label>Service <select name="provider" id="ai-provider"></select></label>
+          <label>Model <input name="model" maxlength="100" id="ai-model"></label>
+          <label id="ai-base-row">Address <span class="hint">For an OpenAI-compatible service, like https://example.com/v1.</span><input name="baseUrl" type="url" maxlength="300"></label>
+          <label>API key <input name="key" type="password" autocomplete="off" id="ai-key"></label>
+          <p id="ai-state" class="mute"></p>
+          <p id="ai-error" class="error" hidden></p>
+          <div class="row"><button class="btn primary">Save</button><button type="button" id="ai-test" class="btn">Test it</button></div>
+        </form>
+      </section>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

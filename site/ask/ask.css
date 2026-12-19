@@ -1,0 +1,17 @@
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.page { max-width: 720px; margin: 0 auto; padding: 40px 20px 40px; display: grid; gap: 16px; }
+.embed .page { padding-top: 16px; }
+.embed #head h1 { font-size: 24px; }
+.kicker { font-size: 12.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--forest); font-weight: 700; margin: 0 0 4px; }
+#head h1 { font-size: clamp(28px, 5vw, 38px); }
+.ask { display: grid; grid-template-columns: 1fr auto; gap: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px; }
+.ask textarea { border: 0; resize: none; font-size: 17px; }
+.ask textarea:focus { box-shadow: none; }
+.ask .btn { align-self: end; }
+.examples { display: flex; flex-wrap: wrap; gap: 8px; }
+.examples button { font: inherit; font-size: 14.5px; background: var(--mint); color: var(--forest); border: 0; border-radius: 999px; padding: 6px 13px; cursor: pointer; }
+.examples button:hover { background: #CFE3D3; }
+.staff { display: grid; gap: 12px; }
+.sent { background: var(--mint); }
+.foot { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 10px; }
+.foot p { margin: 0 0 6px; }
